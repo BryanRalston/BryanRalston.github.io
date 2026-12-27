@@ -13,8 +13,8 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%234caf50'/%3E%3Crect x='18' y='14' width='28' height='28' fill='%23f5cd30'/%3E%3Crect x='16' y='40' width='32' height='14' fill='%23d32f2f'/%3E%3C/svg%3E"
     />
-    <script type="module" crossorigin src="./assets/index-CgwMDkIQ.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-W4nI6zeg.css">
+    <script type="module" crossorigin src="./assets/index-BC99qsDt.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C-8Gefaa.css">
   </head>
   <body>
     <div id="app">
@@ -25,13 +25,24 @@
         <div class="chip bank"><span>Collector</span><b id="bank-label">$0</b></div>
         <div class="chip"><span>Park</span><b id="progress-label">0/14</b></div>
         <div class="chip sword"><span>Sword</span><b id="sword-label">No sword</b></div>
+        <button type="button" id="build-btn">Build <span id="build-badge" hidden>0</span></button>
         <button type="button" id="shop-btn">Sword Shop</button>
         <button type="button" id="mute-btn" aria-label="Mute sound">♪</button>
         <button type="button" id="reset-btn">Reset Park</button>
       </header>
 
-      <p class="hint" id="hint">Walk onto glowing pads. Jump again in the air to double jump. Slash bonus targets.</p>
+      <button type="button" id="next-goal" class="next-goal">Next: Carousel ($150)</button>
+      <p class="hint" id="hint">Tap Build or follow the green beacon. Board rides with Ride / E. Slash robot enemies for cash.</p>
       <div class="toasts" id="toasts" aria-live="polite"></div>
+
+      <section class="shop build-menu" id="build-menu" hidden>
+        <div class="shop-head">
+          <strong>Build Menu</strong>
+          <button type="button" id="build-close" aria-label="Close build menu">✕</button>
+        </div>
+        <p>Buy rides and park upgrades instantly, or tap Show Me to follow the beacon.</p>
+        <div id="build-cards" class="shop-cards"></div>
+      </section>
 
       <section class="shop" id="shop" hidden>
         <div class="shop-head">
@@ -45,6 +56,8 @@
       <div id="stick" class="stick" aria-label="Move">
         <div id="stick-knob" class="stick-knob"></div>
       </div>
+
+      <button type="button" id="ride-btn" class="ride-btn" hidden>Ride</button>
 
       <div class="actions">
         <button type="button" id="jump-btn" class="jump">JUMP</button>
