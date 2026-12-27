@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#1f6b3a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>Park Tycoon</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f6b3a'/%3E%3Ccircle cx='32' cy='28' r='14' fill='%23ff6b6b'/%3E%3Crect x='28' y='40' width='8' height='14' fill='%23ffe8a3'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-CiSnjeh1.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-ChaDrYmc.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="park" aria-label="Theme park"></canvas>
+
+      <header class="hud-top">
+        <div class="brand">
+          <strong>Park Tycoon</strong>
+          <span id="day-label">Day 1</span>
+        </div>
+        <div class="stat cash"><span>Cash</span><b id="cash-label">$0</b></div>
+        <div class="stat"><span>Rating</span><b id="rating-label">★★★☆☆</b></div>
+        <div class="stat"><span>Guests</span><b id="guest-label">0</b></div>
+        <div class="speed" role="group" aria-label="Game speed">
+          <button type="button" data-speed="0" aria-label="Pause">❚❚</button>
+          <button type="button" data-speed="1" class="on">1x</button>
+          <button type="button" data-speed="2">2x</button>
+          <button type="button" data-speed="3">3x</button>
+        </div>
+        <button type="button" id="mute-btn" class="icon-btn" aria-label="Mute sound">♪</button>
+        <button type="button" id="park-btn" class="icon-btn" aria-label="Park menu">☰</button>
+      </header>
+
+      <aside class="mission" id="mission-card">
+        <span>Next goal</span>
+        <strong id="mission-title">Open a ride</strong>
+        <p id="mission-detail">Place your first ride beside the entrance path.</p>
+        <div class="mission-bar"><i id="mission-fill"></i></div>
+      </aside>
+
+      <div class="hint" id="hint">Walk with the stick or WASD, jump with Jump or Space, and swing at balloons. Build still places rides with a tap.</div>
+
+      <div class="toasts" id="toasts" aria-live="polite"></div>
+
+      <section class="sheet" id="inspect" hidden>
+        <div class="sheet-head">
+          <div>
+            <strong id="inspect-name">Carousel</strong>
+            <p id="inspect-meta">Level 1</p>
+          </div>
+          <button type="button" id="inspect-close" class="icon-btn" aria-label="Close">✕</button>
+        </div>
+        <div class="inspect-grid" id="inspect-stats"></div>
+        <div class="price-row" id="price-row">
+          <span>Price</span>
+          <button type="button" id="price-down">−</button>
+          <b id="price-value">$5</b>
+          <button type="button" id="price-up">+</button>
+        </div>
+        <div class="sheet-actions">
+          <button type="button" id="upgrade-btn" class="primary">Upgrade</button>
+          <button type="button" id="sell-btn" class="danger">Sell</button>
+        </div>
+      </section>
+
+      <section class="drawer" id="build-drawer" hidden>
+        <div class="drawer-head">
+          <strong>Build</strong>
+          <button type="button" id="build-close" class="icon-btn" aria-label="Close build menu">✕</button>
+        </div>
+        <div class="tabs" id="build-tabs">
+          <button type="button" data-cat="rides" class="on">Rides</button>
+          <button type="button" data-cat="food">Food</button>
+          <button type="button" data-cat="park">Park</button>
+          <button type="button" data-cat="staff">Staff</button>
+        </div>
+        <div class="cards" id="build-cards"></div>
+        <p class="place-hint" id="place-hint">Choose something to place.</p>
+      </section>
+
+      <section class="drawer" id="sword-drawer" hidden>
+        <div class="drawer-head">
+          <strong>Sword Shop</strong>
+          <button type="button" id="sword-close" class="icon-btn" aria-label="Close sword shop">✕</button>
+        </div>
+        <p class="shop-lead">Spend park cash on blades with bigger slashes, brighter trails, and income perks.</p>
+        <div class="cards swords" id="sword-cards"></div>
+      </section>
+
+      <section class="sheet menu" id="park-menu" hidden>
+        <div class="sheet-head">
+          <strong>Park Office</strong>
+          <button type="button" id="menu-close" class="icon-btn" aria-label="Close park menu">✕</button>
+        </div>
+        <div class="price-row">
+          <span>Admission</span>
+          <button type="button" id="admit-down">−</button>
+          <b id="admit-value">$8</b>
+          <button type="button" id="admit-up">+</button>
+        </div>
+        <p class="review" id="review-line">Guests are arriving.</p>
+        <p class="park-stats" id="park-stats"></p>
+        <button type="button" id="new-park" class="danger">New Park</button>
+      </section>
+
+      <div id="stick" class="stick" aria-label="Move">
+        <div id="stick-knob" class="stick-knob"></div>
+      </div>
+
+      <nav class="dock">
+        <button type="button" id="build-btn" class="dock-btn primary">Build</button>
+        <button type="button" id="sword-btn" class="dock-btn">Swords</button>
+        <button type="button" id="mode-btn" class="dock-btn">Slash</button>
+        <button type="button" id="jump-btn" class="dock-btn jump">Jump</button>
+        <button type="button" id="swing-btn" class="dock-btn swing">Swing</button>
+        <button type="button" id="cancel-btn" class="dock-btn" hidden>Cancel</button>
+      </nav>
+    </div>
+  </body>
+</html>
