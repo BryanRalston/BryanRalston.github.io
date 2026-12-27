@@ -13,8 +13,8 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%234caf50'/%3E%3Crect x='18' y='14' width='28' height='28' fill='%23f5cd30'/%3E%3Crect x='16' y='40' width='32' height='14' fill='%23d32f2f'/%3E%3C/svg%3E"
     />
-    <script type="module" crossorigin src="./assets/index-CcoN0mM0.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-uvJ91BZH.css">
+    <script type="module" crossorigin src="./assets/index-D8g8GYg-.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CKUYb9UW.css">
   </head>
   <body>
     <div id="app">
@@ -32,7 +32,7 @@
         <button type="button" id="build-btn">Build <span id="build-badge" hidden>0</span></button>
         <button type="button" id="shop-btn">Sword Shop</button>
         <button type="button" id="obby-btn">Obby</button>
-        <button type="button" id="avatar-btn">Avatar</button>
+        <button type="button" id="avatar-btn">Customize</button>
         <button type="button" id="day-btn" aria-label="Switch to night">☀</button>
         <button type="button" id="mute-btn" aria-label="Sound on">♪</button>
         <div class="hp-chip" aria-label="Health">
@@ -77,6 +77,15 @@
         </div>
         <p>Spend park cash on stronger 3D blades. Walk-on shop pads work too.</p>
         <div id="shop-cards" class="shop-cards"></div>
+      </section>
+
+      <section class="shop customize" id="customize" hidden>
+        <div class="shop-head">
+          <strong>Customize</strong>
+          <button type="button" id="customize-close" aria-label="Close customize">✕</button>
+        </div>
+        <p>Mix and match clothes on the same Roblox body.</p>
+        <div id="customize-sections" class="customize-sections"></div>
       </section>
 
       <div id="stick" class="stick" aria-label="Move">
