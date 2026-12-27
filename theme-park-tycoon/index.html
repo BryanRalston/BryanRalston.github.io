@@ -13,8 +13,8 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%234caf50'/%3E%3Crect x='18' y='14' width='28' height='28' fill='%23f5cd30'/%3E%3Crect x='16' y='40' width='32' height='14' fill='%23d32f2f'/%3E%3C/svg%3E"
     />
-    <script type="module" crossorigin src="./assets/index-FqtpkeiB.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BTgBzajm.css">
+    <script type="module" crossorigin src="./assets/index-D5_1SSvR.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D_08vrez.css">
   </head>
   <body>
     <div id="app">
@@ -25,7 +25,10 @@
         <div class="chip bank"><span>Collector</span><b id="bank-label">$0</b></div>
         <div class="chip"><span>Park</span><b id="progress-label">0/21</b></div>
         <div class="chip sword"><span>Sword</span><b id="sword-label">No sword</b></div>
+        <div class="chip happy"><span>Happy</span><b id="happy-label">😊 0/20</b></div>
         <div class="chip stars"><span>Stars</span><b id="stars-label">★☆☆☆☆</b></div>
+        <div class="chip peace" id="peace-chip" hidden><span>Park</span><b>Peaceful Park</b></div>
+        <p class="star-hint" id="star-hint">20 happy guests for 4★</p>
         <button type="button" id="build-btn">Build <span id="build-badge" hidden>0</span></button>
         <button type="button" id="shop-btn">Sword Shop</button>
         <button type="button" id="day-btn" aria-label="Switch to night">☀</button>
@@ -41,7 +44,7 @@
       <div id="ko-pop" class="ko-pop" hidden>KO! Respawning...</div>
 
       <button type="button" id="next-goal" class="next-goal">Goal: Collect Cash</button>
-      <p class="hint" id="hint">Tap Build or follow the green beacon. Board rides with Ride / E. Slash robot enemies for cash.</p>
+      <p class="hint" id="hint">Tap Build or follow the green beacon. Board rides with Ride / E. Keep 20 happy guests for a peaceful 4★ park.</p>
       <div class="toasts" id="toasts" aria-live="polite"></div>
 
       <section class="shop build-menu" id="build-menu" hidden>
