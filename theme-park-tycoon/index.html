@@ -13,8 +13,8 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%234caf50'/%3E%3Crect x='18' y='14' width='28' height='28' fill='%23f5cd30'/%3E%3Crect x='16' y='40' width='32' height='14' fill='%23d32f2f'/%3E%3C/svg%3E"
     />
-    <script type="module" crossorigin src="./assets/index-Ng1mZQZs.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-_e7a-ml9.css">
+    <script type="module" crossorigin src="./assets/index-CE9b4LqI.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D2bUDjp_.css">
   </head>
   <body>
     <div id="app">
@@ -23,16 +23,19 @@
       <header class="hud">
         <div class="chip cash"><span>Cash</span><b id="cash-label">$0</b></div>
         <div class="chip bank"><span>Collector</span><b id="bank-label">$0</b></div>
-        <div class="chip"><span>Park</span><b id="progress-label">0/25</b></div>
+        <div class="chip"><span>Park</span><b id="progress-label">0/50</b></div>
         <div class="chip sword"><span>Sword</span><b id="sword-label">No sword</b></div>
-        <div class="chip happy"><span>Happy</span><b id="happy-label">😊 0/20</b></div>
-        <div class="chip stars"><span>Stars</span><b id="stars-label">★☆☆☆☆</b></div>
+        <div class="chip happy"><span>Happy</span><b id="happy-label">😊 0/6</b></div>
+        <div class="chip stars"><span>Stars</span><b id="stars-label">1/10 ★</b></div>
         <div class="chip peace" id="peace-chip" hidden><span>Park</span><b>Peaceful Park</b></div>
-        <p class="star-hint" id="star-hint">20 happy guests for 4★</p>
+        <p class="star-hint" id="star-hint">Next 2★: 3 builds + 6 happy · Reach 10★ for Peaceful Park</p>
         <button type="button" id="build-btn">Build <span id="build-badge" hidden>0</span></button>
         <button type="button" id="shop-btn">Sword Shop</button>
         <button type="button" id="obby-btn">Obby</button>
         <button type="button" id="avatar-btn">Customize</button>
+        <button type="button" id="zones-btn">Zones</button>
+        <button type="button" id="sprint-btn">Sprint</button>
+        <button type="button" id="friends-btn">Friends</button>
         <button type="button" id="day-btn" aria-label="Switch to night">☀</button>
         <button type="button" id="mute-btn" aria-label="Sound on">♪</button>
         <div class="hp-chip" aria-label="Health">
@@ -51,7 +54,7 @@
         <button type="button" id="obby-restart">Restart</button>
         <button type="button" id="obby-leave">Leave Obby</button>
       </div>
-      <p class="hint" id="hint">Tap Build or follow the green beacon. Board rides with Ride / E. Keep 20 happy guests for a peaceful 4★ park.</p>
+      <p class="hint" id="hint">Tap Build or follow the green beacon. Board rides with Ride / E. Angry customers stay through 9★. Reach 10★ for Peaceful Park.</p>
       <div class="toasts" id="toasts" aria-live="polite"></div>
 
       <section class="shop build-menu" id="build-menu" hidden>
@@ -78,6 +81,46 @@
         </div>
         <p>Spend park cash on stronger 3D blades. Walk-on shop pads work too.</p>
         <div id="shop-cards" class="shop-cards"></div>
+      </section>
+
+      <section class="shop zones" id="zones" hidden>
+        <div class="shop-head">
+          <strong>Fast Travel</strong>
+          <button type="button" id="zones-close" aria-label="Close zones">✕</button>
+        </div>
+        <p>Jump to a park zone. Sprint helps you cross the long boulevards.</p>
+        <div id="zone-cards" class="shop-cards zone-cards"></div>
+      </section>
+
+      <section class="shop friends" id="friends" hidden>
+        <div class="shop-head">
+          <strong>Friends</strong>
+          <button type="button" id="friends-close" aria-label="Close friends">✕</button>
+        </div>
+        <p>Host a park or join a friend with a 4-digit room code. Solo play stays the same until you connect.</p>
+        <label class="friends-label" for="friends-name">Display name</label>
+        <input id="friends-name" maxlength="16" autocomplete="nickname" />
+        <div class="friends-actions">
+          <button type="button" id="friends-host">Host Park</button>
+          <button type="button" id="friends-leave" hidden>Leave Room</button>
+        </div>
+        <p id="friends-status">Solo park</p>
+        <div id="friends-room" hidden>
+          <p class="friends-code">Room code <b id="friends-code">----</b></p>
+          <button type="button" id="friends-copy">Copy Join Link</button>
+          <input id="friends-link" readonly hidden />
+        </div>
+        <label class="friends-label" for="friends-code-input">Join a room</label>
+        <div class="friends-join">
+          <input id="friends-code-input" inputmode="numeric" maxlength="4" placeholder="4821" />
+          <button type="button" id="friends-join">Join Park</button>
+        </div>
+        <div class="friends-emotes" id="friends-emotes">
+          <button type="button" data-emote="Hi!">Hi!</button>
+          <button type="button" data-emote="Follow me!">Follow me!</button>
+          <button type="button" data-emote="Ride with me!">Ride with me!</button>
+          <button type="button" data-emote="Nice park!">Nice park!</button>
+        </div>
       </section>
 
       <section class="shop customize" id="customize" hidden>
