@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Score Calculator</title>
+<style>
+:root{--bg:#fff;--fg:#111;--mut:#666;--card:#f2f2f2;--bd:#ddd;--btn:#111;--btnfg:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#111;--fg:#f3f3f3;--mut:#aaa;--card:#222;--bd:#333;--btn:#f3f3f3;--btnfg:#111}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:20px;display:flex;flex-direction:column;gap:14px}
+h1{margin:0;font-size:28px}.sub{color:var(--mut);font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+input{flex:1;min-width:90px;background:var(--card);color:var(--fg);border:1px solid var(--bd);border-radius:10px;padding:11px 12px;font-size:16px}
+button{background:var(--btn);color:var(--btnfg);border:0;border-radius:10px;padding:11px 14px;font-size:15px;font-weight:600;cursor:pointer}
+button.q{background:var(--card);color:var(--fg);font-weight:400}
+.card{border:1px solid var(--bd);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.top{display:flex;justify-content:space-between;align-items:baseline}.name{font-size:18px;font-weight:600}.tot{font-size:26px;font-weight:700}
+.hist{color:var(--mut);font-size:13px;word-break:break-word}.lead{font-size:24px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div><h1>Score Calculator</h1><div class="sub">Add players, then add points as many times as you need. Saves automatically on this device.</div></div>
+<div class="row"><input id="nm" placeholder="Player name" autocomplete="off"><button id="add">Add player</button></div>
+<div id="leader"></div>
+<div id="list"></div>
+<div id="foot"></div>
+</div>
+<script>
+const KEY='score-calc-v1';
+let st={players:[],nextId:1};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.players))st=s}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const tot=p=>p.scores.reduce((a,b)=>a+b,0);
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function render(){
+ save();
+ const any=st.players.some(p=>p.scores.length);
+ const L=document.getElementById('leader');
+ if(any){const top=Math.max(...st.players.map(tot));const ls=st.players.filter(p=>tot(p)===top);
+  L.innerHTML='<div class="card"><div class="sub">'+(ls.length>1?'Tied for the lead':'Winning')+'</div><div class="lead">'+ls.map(p=>esc(p.name)).join(' &amp; ')+' with '+top+' points</div></div>'}else L.innerHTML='';
+ const ranked=[...st.players].sort((a,b)=>tot(b)-tot(a));
+ document.getElementById('list').innerHTML=ranked.map((p,i)=>'<div class="card"><div class="top"><div class="name">'+(any?(i+1)+'. ':'')+esc(p.name)+'</div><div class="tot">'+tot(p)+'</div></div>'+(p.scores.length?'<div class="hist">'+p.scores.join(' + ')+'</div>':'')+'<div class="row"><input inputmode="decimal" placeholder="Points" data-in="'+p.id+'"><button data-add="'+p.id+'">Add</button>'+(p.scores.length?'<button class="q" data-undo="'+p.id+'">Undo</button>':'')+'<button class="q" data-rm="'+p.id+'">Remove</button></div></div>').join('');
+ document.getElementById('foot').innerHTML=any?'<button class="q" id="reset">New game (keep players)</button>':'';
+}
+function addPts(id){const el=document.querySelector('[data-in="'+id+'"]');const v=parseFloat(el.value);if(isNaN(v))return;st.players.find(p=>p.id==id).scores.push(v);render();const n=document.querySelector('[data-in="'+id+'"]');if(n)n.focus()}
+function addPlayer(){const el=document.getElementById('nm');const n=el.value.trim();if(!n)return;st.players.push({id:st.nextId++,name:n,scores:[]});el.value='';render();el.focus()}
+document.getElementById('add').onclick=addPlayer;
+document.getElementById('nm').onkeydown=e=>{if(e.key==='Enter')addPlayer()};
+document.addEventListener('click',e=>{const t=e.target;
+ if(t.dataset.add)addPts(t.dataset.add);
+ else if(t.dataset.undo){st.players.find(p=>p.id==t.dataset.undo).scores.pop();render()}
+ else if(t.dataset.rm){if(confirm('Remove this player?')){st.players=st.players.filter(p=>p.id!=t.dataset.rm);render()}}
+ else if(t.id==='reset'){if(confirm('Start a new game? Scores will clear, players stay.')){st.players.forEach(p=>p.scores=[]);render()}}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.in)addPts(e.target.dataset.in)});
+render();
+</script>
+</body>
+</html>
