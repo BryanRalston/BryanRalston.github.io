@@ -51,8 +51,9 @@ document.getElementById('nm').onkeydown=e=>{if(e.key==='Enter')addPlayer()};
 document.addEventListener('click',e=>{const t=e.target;
  if(t.dataset.add)addPts(t.dataset.add);
  else if(t.dataset.undo){st.players.find(p=>p.id==t.dataset.undo).scores.pop();render()}
- else if(t.dataset.rm){if(confirm('Remove this player?')){st.players=st.players.filter(p=>p.id!=t.dataset.rm);render()}}
- else if(t.id==='reset'){if(confirm('Start a new game? Scores will clear, players stay.')){st.players.forEach(p=>p.scores=[]);render()}}});
+ else if(t.dataset.rm){if(t.dataset.armed){st.players=st.players.filter(p=>p.id!=t.dataset.rm);render()}else arm(t,'Tap again to remove')}
+ else if(t.id==='reset'){if(t.dataset.armed){st.players.forEach(p=>p.scores=[]);render()}else arm(t,'Tap again to clear scores')}});
+function arm(t,label){const old=t.textContent;t.dataset.armed='1';t.textContent=label;t.style.background='#c0392b';t.style.color='#fff';setTimeout(()=>{if(t.isConnected){delete t.dataset.armed;t.textContent=old;t.style.background='';t.style.color=''}},3000)}
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.in)addPts(e.target.dataset.in)});
 render();
 </script>
