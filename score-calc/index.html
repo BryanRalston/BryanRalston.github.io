@@ -41,20 +41,21 @@ function render(){
  if(any){const top=Math.max(...st.players.map(tot));const ls=st.players.filter(p=>tot(p)===top);
   L.innerHTML='<div class="card"><div class="sub">'+(ls.length>1?'Tied for the lead':'Winning')+'</div><div class="lead">'+ls.map(p=>esc(p.name)).join(' &amp; ')+' with '+top+' points</div></div>'}else L.innerHTML='';
  const ranked=[...st.players].sort((a,b)=>tot(b)-tot(a));
- document.getElementById('list').innerHTML=ranked.map((p,i)=>'<div class="card"><div class="top"><div class="name">'+(any?(i+1)+'. ':'')+esc(p.name)+'</div><div class="tot">'+tot(p)+'</div></div>'+(p.scores.length?'<div class="hist">'+p.scores.join(' + ')+'</div>':'')+'<div class="row"><input inputmode="decimal" placeholder="Points" data-in="'+p.id+'"><button data-add="'+p.id+'">Add</button>'+(p.scores.length?'<button class="q" data-undo="'+p.id+'">Undo</button>':'')+'<button class="q" data-rm="'+p.id+'">Remove</button></div></div>').join('');
+ document.getElementById('list').innerHTML=ranked.map((p,i)=>'<div class="card"><div class="top"><div class="name">'+(any?(i+1)+'. ':'')+esc(p.name)+'</div><div class="tot">'+tot(p)+'</div></div>'+(p.scores.length?'<div class="hist">'+p.scores.join(' + ')+'</div>':'')+'<div class="row"><input inputmode="decimal" placeholder="Points" enterkeyhint="done" data-in="'+p.id+'"><button data-add="'+p.id+'">Add</button>'+(p.scores.length?'<button class="q" data-undo="'+p.id+'">Undo</button>':'')+'<button class="q" data-rm="'+p.id+'">Remove</button></div></div>').join('');
  document.getElementById('foot').innerHTML=any?'<button class="q" id="reset">New game (keep players)</button>':'';
 }
-function addPts(id){const el=document.querySelector('[data-in="'+id+'"]');const v=parseFloat(el.value);if(isNaN(v))return;st.players.find(p=>p.id==id).scores.push(v);render();const n=document.querySelector('[data-in="'+id+'"]');if(n)n.focus()}
+function addPts(id){const el=document.querySelector('[data-in="'+id+'"]');const v=parseFloat(String(el.value).replace(',','.').replace(/[^0-9.\-]/g,''));if(isNaN(v))return;st.players.find(p=>p.id==id).scores.push(v);render();const n=document.querySelector('[data-in="'+id+'"]');if(n)n.focus()}
 function addPlayer(){const el=document.getElementById('nm');const n=el.value.trim();if(!n)return;st.players.push({id:st.nextId++,name:n,scores:[]});el.value='';render();el.focus()}
 document.getElementById('add').onclick=addPlayer;
 document.getElementById('nm').onkeydown=e=>{if(e.key==='Enter')addPlayer()};
 document.addEventListener('click',e=>{const t=e.target;
- if(t.dataset.add)addPts(t.dataset.add);
+ if(t.dataset.add){if(!t._pd)addPts(t.dataset.add);t._pd=false}
  else if(t.dataset.undo){st.players.find(p=>p.id==t.dataset.undo).scores.pop();render()}
  else if(t.dataset.rm){if(t.dataset.armed){st.players=st.players.filter(p=>p.id!=t.dataset.rm);render()}else arm(t,'Tap again to remove')}
  else if(t.id==='reset'){if(t.dataset.armed){st.players.forEach(p=>p.scores=[]);render()}else arm(t,'Tap again to clear scores')}});
 function arm(t,label){const old=t.textContent;t.dataset.armed='1';t.textContent=label;t.style.background='#c0392b';t.style.color='#fff';setTimeout(()=>{if(t.isConnected){delete t.dataset.armed;t.textContent=old;t.style.background='';t.style.color=''}},3000)}
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.in)addPts(e.target.dataset.in)});
+document.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('[data-add]');if(!t)return;e.preventDefault();t._pd=true;addPts(t.dataset.add)});
 render();
 </script>
 </body>
